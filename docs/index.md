@@ -1,14 +1,10 @@
 # How rhizotrace measures roots
 
-rhizotrace takes binary root masks from minirhizotron tubes or other root images, or
-photos through an optional segmentation step, and measures the length, diameter and
-orientation of every root in them. Most image analysis tools report one total per image.
-rhizotrace instead splits each root into its main root and its lateral branches, without
-any user input, and measures each part.
-
-There are two ways in. If you have photos, they are first segmented into root masks. If
-you already have masks, start at "Input: binary masks". From there, every mask goes
-through the same steps.
+rhizotrace measures the length, diameter and orientation of every root in a binary root
+mask. If you have RGB images instead of masks, an optional segmentation step turns them
+into masks first; if you already have masks, start at "Input: binary masks". Most image
+analysis tools report one total per image. rhizotrace instead splits each root into its
+main root and its lateral branches, without any user input, and measures each part.
 
 ```
              /  images  /
@@ -49,7 +45,7 @@ Rectangles are steps, slanted boxes are data.
 
 ## Steps
 
-1. [Segment images into root masks](segmentation.md), only when starting from photos.
+1. [Segment images into root masks](segmentation.md), only when starting from RGB images.
 2. [Input masks: read and binarize](input_masks.md): what a mask must look like.
 3. [Split mask into individual roots](split_roots.md).
 4. [Measure each root](measure_roots.md): skeleton, spur pruning, junctions, merging into

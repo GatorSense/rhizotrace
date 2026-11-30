@@ -7,7 +7,7 @@ in a cell with `!` in front of it, such as `!rhizotrace samples`.
 
 ## Try it on the sample images
 
-The package includes three sample root masks and the photos they came from, at 300 DPI.
+The package includes three sample root masks and the RGB images they came from, at 300 DPI.
 They are a quick way to check that everything works and to see what the output looks
 like before running your own images. Measuring them takes a few seconds.
 
@@ -110,9 +110,9 @@ ax.figure.savefig("overview.png", dpi=150)
 viz.plot_root(roots[0], dpi=cfg.dpi)         # one root up close, with its traits in the title
 ```
 
-## Start from photos
+## Start from RGB images
 
-If you have photos rather than masks, rhizotrace can segment them into masks first, with
+If you have RGB images rather than masks, rhizotrace can segment them into masks first, with
 a model trained on minirhizotron images. This needs the segmentation extra,
 `pip install "rhizotrace[segmentation]"`, and the model weights; see
 [Segment images into root masks](segmentation.md). Look at the masks before trusting the
@@ -121,11 +121,11 @@ measurements: the model makes mistakes on images unlike the ones it was trained 
 **Terminal**
 
 ```bash
-rhizotrace traits photos/ --segment --weights P-EnDe-model.pth -o traits.csv
+rhizotrace traits images/ --segment --weights P-EnDe-model.pth -o traits.csv
 ```
 
 The masks are written to `masks/` next to `traits.csv` and then measured. To segment
-without measuring, use `rhizotrace segment photos/ -o masks/`.
+without measuring, use `rhizotrace segment images/ -o masks/`.
 
 **Python**
 
@@ -133,7 +133,7 @@ without measuring, use `rhizotrace segment photos/ -o masks/`.
 from rhizotrace import segmentation as seg
 
 model = seg.load_segmenter("P-EnDe-model.pth")
-seg.segment_folder("photos/", "masks/", model)
+seg.segment_folder("images/", "masks/", model)
 table = rp.analyze_folder("masks/", rp.Config(dpi=300))
 ```
 
@@ -145,14 +145,14 @@ for where its input and output go. `rhizotrace <command> --help` lists them all.
 | Command | Option | Default | |
 |---|---|---|---|
 | `samples` | `folder` | `samples` | where the samples are copied |
-| `traits` | `folder` | | folder of masks, or of photos with `--segment` |
+| `traits` | `folder` | | folder of masks, or of RGB images with `--segment` |
 | | `-o`, `--output` | `traits.csv` | the trait table |
 | | `--viz DIR` | off | also save an overview image per mask |
-| | `--segment` | off | the inputs are photos: segment them first |
+| | `--segment` | off | the inputs are RGB images: segment them first |
 | | `--masks DIR` | `masks/` next to the output | where segmented masks go |
-| `segment` | `folder` | | folder of photos |
+| `segment` | `folder` | | folder of RGB images |
 | | `-o`, `--output` | `masks` | folder for the masks |
-| | `--overwrite` | off | segment again photos whose mask already exists |
+| | `--overwrite` | off | segment again images whose mask already exists |
 
 ## Working with the results in code
 

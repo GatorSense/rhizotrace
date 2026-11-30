@@ -1,7 +1,7 @@
 # Segment images into root masks
 
-This step is only needed when you start from photos rather than masks. It turns each photo
-into a binary root mask with a UNet model, P-EnDe, from the PlantRootSeg project (Xu et
+This step is only needed when you start from RGB images rather than masks. It turns each
+image into a binary root mask with a UNet model, P-EnDe, from the PlantRootSeg project (Xu et
 al., 2020). The model was pre-trained on peanut minirhizotron images and then fine-tuned
 on switchgrass. On other species, cameras or soils, expect some errors in the masks. Look
 at the masks before measuring them, try a different threshold, or clean the masks up
@@ -33,8 +33,8 @@ rhizotrace recognizes it and says so.
 From the command line:
 
 ```
-rhizotrace segment photos/ -o masks/                  # photos to masks only
-rhizotrace traits photos/ --segment -o traits.csv     # segment, then measure
+rhizotrace segment images/ -o masks/                  # RGB images to masks only
+rhizotrace traits images/ --segment -o traits.csv     # segment, then measure
 ```
 
 With `--segment`, the masks are written to `masks/` next to the output file, or to the
@@ -47,8 +47,8 @@ From Python:
 from rhizotrace import segmentation as seg
 
 model = seg.load_segmenter("P-EnDe-model.pth", device="auto")
-mask = model.segment(photo)                       # (H, W, 3) uint8 photo -> 255 = root
-seg.segment_folder("photos/", "masks/", model)    # one mask PNG per photo
+mask = model.segment(image)                       # (H, W, 3) uint8 RGB image -> 255 = root
+seg.segment_folder("images/", "masks/", model)    # one mask PNG per image
 ```
 
 Masks are always written to disk. The expensive step runs once, you can look at the

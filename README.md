@@ -3,18 +3,18 @@
 Measures roots in minirhizotron images. You give it binary root masks; it returns one
 table with every root's length, diameter, angle, main axis and lateral branches (and,
 if you ask for it, an annotated image per mask showing what was measured). If you only
-have photos, an optional step segments them into masks first.
+have RGB images, an optional step segments them into masks first.
 
 ## Install
 
 Python 3.10 or newer.
 
     pip install rhizotrace
-    pip install "rhizotrace[segmentation]"   # also installs PyTorch, for photos
+    pip install "rhizotrace[segmentation]"   # also installs PyTorch, for RGB images
 
 ## Quick start
 
-The package includes three sample images, each as a photo and its root mask:
+The package includes three samples, each as an RGB image and its root mask:
 
     rhizotrace samples                                              # copies the sample images into samples/
     rhizotrace traits samples/masks -o traits.csv                   # measures the masks, writes the table
@@ -36,7 +36,7 @@ pass the real value with `--dpi`; every length and diameter depends on it.
 ## Next steps
 
 - [Your own masks](https://github.com/GatorSense/rhizotrace/blob/main/docs/input_masks.md): what a mask must look like, and the one setting you must get right.
-- [Starting from photos](https://github.com/GatorSense/rhizotrace/blob/main/docs/segmentation.md): the segmentation model, its weights, and what hardware it needs.
+- [Starting from RGB images](https://github.com/GatorSense/rhizotrace/blob/main/docs/segmentation.md): the segmentation model, its weights, and what hardware it needs.
 - [Running rhizotrace](https://github.com/GatorSense/rhizotrace/blob/main/docs/usage.md): each task, in a terminal and in Python.
 - [Settings](https://github.com/GatorSense/rhizotrace/blob/main/docs/settings.md): every setting and its default.
 - [How the measurements are made](https://github.com/GatorSense/rhizotrace/blob/main/docs/index.md): the pipeline step by step.

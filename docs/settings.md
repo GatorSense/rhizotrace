@@ -10,7 +10,7 @@ settings exist only in Python.
 | Setting | Command line | Default | What it does |
 |---|---|---|---|
 | `dpi` | `--dpi` | 300 | image resolution in pixels per inch. Never read from the file, and every length and diameter depends on it. See [Input masks](input_masks.md) |
-| `min_root_size` | `--min-root-size` | 50 | blobs with fewer pixels than this are not measured. See [Split mask into individual roots](split_roots.md) |
+| `min_root_size` | `--min-root-size` | 50 | specks with fewer pixels than this are not measured. See [Split mask into individual roots](split_roots.md) |
 | `min_root_length_mm` | `--min-root-length-mm` | 0.5 | roots and branches shorter than this, in mm, are dropped |
 | `spur_length_diameters` | `--spur-length-diameters` | 1.0 | spurs shorter than this many local diameters are pruned; 0 turns pruning off. See [Prune spurs](prune_spurs.md) |
 | `merge_method` | `--merge` | `angle` | how pieces are joined into branches: `angle`, `diameter` or `none`. See [Merge](merge.md) |

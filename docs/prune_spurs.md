@@ -1,8 +1,8 @@
 # Prune spurs
 
-Turning a mask into a skeleton leaves small spurs: short false twigs that come from bumps
-on the root's outline or from a ragged tip, not from real branches. Left in place, each
-spur would be counted as a branch. Pruning removes them to reduce noise in the results.
+Turning a mask into a skeleton leaves small spurs. A spur is a short false side branch of
+the skeleton: it comes from a bump on the root's outline or from a ragged tip, not from a
+real root branch. Left in place, each spur would be counted as a branch. Pruning removes them to reduce noise in the results.
 
 A spur is recognized by comparing its length with the root's diameter where it joins the
 root. The rule is deliberately careful, so that real branches are not pruned.

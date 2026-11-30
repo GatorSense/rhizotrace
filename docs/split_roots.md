@@ -3,15 +3,14 @@
 Every mask is split into individual roots with connected component labeling from
 SciPy ([`scipy.ndimage.label`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html);
 Virtanen et al., 2020).
-A blob is a group of root pixels connected to each other. Labeling gives every pixel
-in a blob the same number, and each blob a different number. Small blobs are dropped.
-Each remaining blob is then cut out of the mask and passed on to be measured on its own.
+Root pixels that touch each other are treated as one root: labeling gives all of them the
+same number, and the next set of touching pixels the next number. Tiny specks are dropped.
+Each remaining root is then cut out of the mask and measured on its own.
 
 ## What counts as one root
 
-One blob is one root in the output. Two root pixels belong to the same blob when you can
-walk from one to the other through root pixels, stepping up, down, left, or right.
-Diagonal steps do not count.
+Two root pixels belong to the same root when you can walk from one to the other through
+root pixels, stepping up, down, left, or right. Diagonal steps do not count.
 
 ```
 mask                 labels
@@ -22,16 +21,18 @@ mask                 labels
 0 1 0 0 0 0          0 4 0 0 0 0
 ```
 
-The pixel labeled 3 touches blob 1 only at a corner, so it is a separate root.
+The pixel labeled 3 touches the pixels labeled 1 only at a corner, so it is a separate
+root.
 
 Two consequences:
 
 - Roots that touch only at a corner are measured as separate roots.
-- Roots that touch or cross along an edge form one blob, and are measured as one root.
+- Roots that touch or cross along an edge are connected, and are measured as one root.
 
-## Small blobs are dropped
+## Small specks are dropped
 
-Blobs with fewer than `min_root_size` pixels of area are ignored. The default is 50.
+Anything with fewer than `min_root_size` pixels of area is ignored, so small specks in a
+mask are not measured as roots. The default is 50.
 Set it with `--min-root-size` on the command line or `Config(min_root_size=...)` in Python.
 
 This threshold is in pixels, not millimeters, so the physical size it removes depends on

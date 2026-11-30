@@ -1,8 +1,8 @@
 # Measure each root
 
 Each root found in a mask is measured on its own. Its shape is first thinned to a skeleton,
-a line one pixel wide down its middle. False twigs are pruned from the skeleton, and it is
-cut where it splits. The pieces are then joined back into branches, and one branch is
+a line one pixel wide down its middle. Spurs, short false side branches of the skeleton,
+are pruned, and the skeleton is cut where it splits. The pieces are then joined back into branches, and one branch is
 chosen as the main root. Length, diameter and angle are measured for the whole root, the
 main root and each branch.
 

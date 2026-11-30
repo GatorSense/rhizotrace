@@ -107,8 +107,8 @@ length.
 ## Length per width
 
 The `aggregated` row also reports `length_per_width`: total length divided by mean
-diameter. A root is long and thin, so this runs to tens or hundreds. A compact blob that
-is not a root gives only a few.
+diameter. A root is long and thin, so this runs to tens or hundreds. A compact shape that
+is not a root, such as a speck or a lump, gives only a few.
 
 ## Output columns
 

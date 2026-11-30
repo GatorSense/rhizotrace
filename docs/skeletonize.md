@@ -22,7 +22,7 @@ Mask in gray, skeleton in red, free ends circled.
   missing pixel is enough to make a loop. rhizotrace does not fill holes, so if your
   masks have small holes that are not real gaps, fill them before running.
 - **A bump on the edge becomes a spur.** A bump on the root's outline becomes a short
-  side twig on the skeleton. It looks exactly like a real lateral. The only difference is
+  side branch on the skeleton. It looks exactly like a real lateral. The only difference is
   its length compared with the root's thickness. [Prune spurs](prune_spurs.md) removes
   these.
 - **A ragged tip can split into a fork.** An irregular tip can end in two short arms.
