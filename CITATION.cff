@@ -7,22 +7,28 @@ authors:
   - family-names: Chowdhry
     given-names: Ritesh
     orcid: "https://orcid.org/0009-0001-5605-2075"
+    affiliation: University of Florida
   - family-names: Ojo
     given-names: Diandra
     orcid: "https://orcid.org/0000-0002-7429-5046"
+    affiliation: University of Florida
   - family-names: Kerr
     given-names: Bakari
+    affiliation: University of Florida
   - family-names: Fernandez
     given-names: Karla
+    affiliation: University of Florida
   - family-names: Zare
     given-names: Alina
     orcid: "https://orcid.org/0000-0002-4847-7604"
+    affiliation: University of Florida
 license: MPL-2.0
+doi: 10.5281/zenodo.24758131
 repository-code: "https://github.com/GatorSense/rhizotrace"
 keywords:
   - root phenotyping
   - minirhizotron
   - plant phenomics
   - image analysis
-version: 0.1.0
-date-released: 2026-12-02
+version: 0.1.1
+date-released: 2026-12-03

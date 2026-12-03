@@ -1,5 +1,7 @@
 # rhizotrace
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758131.svg)](https://doi.org/10.5281/zenodo.24758131)
+
 Measures roots in minirhizotron images. You give it binary root masks; it returns one
 table with every root's length, diameter, angle, main axis and lateral branches (and,
 if you ask for it, an annotated image per mask showing what was measured). If you only
@@ -45,8 +47,9 @@ Problems and questions: [GitHub Issues](https://github.com/GatorSense/rhizotrace
 
 ## Citing
 
-A paper is in preparation. Until then, cite this repository and the version you used
-(see `CITATION.cff` or the "Cite this repository" button on GitHub). If you use the
+A paper is in preparation. Until then, cite the software by its DOI,
+[10.5281/zenodo.24758131](https://doi.org/10.5281/zenodo.24758131), and the version you
+used (see `CITATION.cff` or the "Cite this repository" button on GitHub). If you use the
 segmentation model, also cite Xu et al. (2020), listed in
 [NOTICE](https://github.com/GatorSense/rhizotrace/blob/main/NOTICE).
 

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhizotrace"
-version = "0.1.0"
+version = "0.1.1"
 description = "2D root phenotyping from minirhizotron images: per-root traits and branching"
 readme = "README.md"
 license = "MPL-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
-authors = [{ name = "Ritesh Chowdhry", email = "riteshchoudhery313@gmail.com" }]
+authors = [{ name = "Ritesh Chowdhry" }]
 keywords = ["root phenotyping", "minirhizotron", "plant phenomics", "image analysis", "root segmentation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -36,6 +36,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/GatorSense/rhizotrace"
 Source = "https://github.com/GatorSense/rhizotrace"
+Documentation = "https://github.com/GatorSense/rhizotrace/blob/main/docs/index.md"
 Issues = "https://github.com/GatorSense/rhizotrace/issues"
 
 [project.scripts]
